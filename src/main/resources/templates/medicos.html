@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Médicos')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="pacientes-container">
+
+    <div class="pacientes-header">
+
+        <div>
+            <h1>Médicos</h1>
+            <p>Administración de médicos registrados.</p>
+        </div>
+
+        <a th:href="@{/medicos/nuevo}" class="btn-primary">
+            <i class="fa-solid fa-user-doctor"></i>
+            Nuevo Médico
+        </a>
+
+    </div>
+
+    <div class="tabla-card">
+
+        <div class="tabla-header">
+            <h2>Listado de Médicos</h2>
+        </div>
+
+        <table id="tablaMedicos">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Apellido 1</th>
+                <th>Apellido 2</th>
+                <th>Especialidad</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="medico : ${medicos}">
+
+                <td th:text="${medico.idMedico}"></td>
+                <td th:text="${medico.cedula}"></td>
+                <td th:text="${medico.nombre}"></td>
+                <td th:text="${medico.apellido1}"></td>
+                <td th:text="${medico.apellido2}"></td>
+                <td th:text="${medico.especialidad.nombreEspecialidad}"></td>
+                <td th:text="${medico.telefono}"></td>
+                <td th:text="${medico.correo}"></td>
+
+                <td>
+
+                    <a th:href="@{/medicos/editar/{id}(id=${medico.idMedico})}"
+                       class="btn-editar">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+
+                    <a th:href="@{/medicos/eliminar/{id}(id=${medico.idMedico})}"
+                       class="btn-eliminar"
+                       onclick="return confirm('¿Desea eliminar este médico?');">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.datatables.net/2.3.3/js/dataTables.min.js"></script>
+
+<script>
+
+    new DataTable('#tablaMedicos', {
+
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/2.3.3/i18n/es-ES.json',
+            search: '',
+            searchPlaceholder: 'Buscar médico...'
+        },
+
+        pageLength:10,
+
+        lengthMenu:[
+            [10,25,50,100,-1],
+            [10,25,50,100,"Todos"]
+        ]
+
+    });
+
+</script>
+
+</body>
+</html>

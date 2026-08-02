@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Expediente Clínico')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="form-container">
+
+    <div class="form-card">
+
+        <div class="form-title">
+
+            <h1 th:text="${expediente.idExpediente == null ? 'Nuevo Expediente Clínico' : 'Editar Expediente Clínico'}"></h1>
+
+            <p th:text="${expediente.idExpediente == null ?
+            'Complete la información del expediente clínico.' :
+            'Modifique la información del expediente clínico.'}">
+            </p>
+
+        </div>
+
+        <form th:action="@{/expedientes/guardar}"
+              th:object="${expediente}"
+              method="post">
+
+            <input type="hidden" th:field="*{idExpediente}">
+
+            <div class="grid">
+
+                <div class="campo campo-completo">
+
+                    <label>Paciente</label>
+
+                    <select th:field="*{paciente}" required>
+
+                        <option value="">Seleccione un paciente</option>
+
+                        <option
+                                th:each="paciente : ${pacientes}"
+                                th:value="${paciente.idPaciente}"
+                                th:text="${paciente.nombre + ' ' + paciente.apellido1}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label>Diagnóstico</label>
+
+                    <textarea
+                            th:field="*{diagnostico}"
+                            rows="4"
+                            placeholder="Ingrese el diagnóstico..."
+                            required>
+                    </textarea>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label>Tratamiento</label>
+
+                    <textarea
+                            th:field="*{tratamiento}"
+                            rows="4"
+                            placeholder="Ingrese el tratamiento...">
+                    </textarea>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label>Observaciones</label>
+
+                    <textarea
+                            th:field="*{observaciones}"
+                            rows="5"
+                            placeholder="Ingrese observaciones adicionales...">
+                    </textarea>
+
+                </div>
+
+            </div>
+
+            <div class="acciones-form">
+
+                <button
+                        type="button"
+                        class="btn-mediplus btn-cancelar"
+                        onclick="window.location.href='/expedientes'">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                        type="submit"
+                        class="btn-mediplus btn-guardar">
+
+                    <span th:text="${expediente.idExpediente == null ? 'Guardar' : 'Actualizar'}"></span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

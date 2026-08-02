@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Registrar Cita')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="form-container">
+
+    <div class="form-card">
+
+        <div class="form-title">
+
+            <h1 th:text="${cita.idCita == null ? 'Registrar Cita' : 'Editar Cita'}"></h1>
+
+            <p th:text="${cita.idCita == null ?
+            'Complete la información de la cita médica.' :
+            'Modifique la información de la cita médica.'}">
+            </p>
+
+        </div>
+
+        <form th:action="@{/citas/guardar}"
+              th:object="${cita}"
+              method="post">
+
+            <input type="hidden" th:field="*{idCita}">
+
+            <div class="grid">
+
+                <div class="campo">
+
+                    <label>Paciente</label>
+
+                    <select th:field="*{paciente}" required>
+
+                        <option value="">Seleccione un paciente</option>
+
+                        <option
+                                th:each="paciente : ${pacientes}"
+                                th:value="${paciente.idPaciente}"
+                                th:text="${paciente.nombre + ' ' + paciente.apellido1}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Médico</label>
+
+                    <select th:field="*{medico}" required>
+
+                        <option value="">Seleccione un médico</option>
+
+                        <option
+                                th:each="medico : ${medicos}"
+                                th:value="${medico.idMedico}"
+                                th:text="${medico.nombre + ' ' + medico.apellido1}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Fecha y Hora</label>
+
+                    <input
+                            type="datetime-local"
+                            th:field="*{fechaCita}"
+                            required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Estado</label>
+
+                    <select th:field="*{estado}">
+
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Confirmada">Confirmada</option>
+                        <option value="Atendida">Atendida</option>
+                        <option value="Cancelada">Cancelada</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label>Motivo de la Consulta</label>
+
+                    <textarea
+                            th:field="*{motivoConsulta}"
+                            rows="5"
+                            placeholder="Ingrese el motivo de la consulta..."
+                            required>
+                    </textarea>
+
+                </div>
+
+            </div>
+
+            <div class="acciones-form">
+
+                <button
+                        type="button"
+                        class="btn-mediplus btn-cancelar"
+                        onclick="window.location.href='/citas'">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                        type="submit"
+                        class="btn-mediplus btn-guardar">
+
+                    <span th:text="${cita.idCita == null ? 'Guardar' : 'Actualizar'}"></span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

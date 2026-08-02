@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Pacientes')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="pacientes-container">
+
+    <div class="pacientes-header">
+
+        <div>
+            <h1>Pacientes</h1>
+            <p>Administración de pacientes registrados.</p>
+        </div>
+
+        <a th:href="@{/pacientes/nuevo}" class="btn-primary">
+            <i class="fa-solid fa-plus"></i>
+            Nuevo Paciente
+        </a>
+
+    </div>
+
+    <div class="tabla-card">
+
+        <div class="tabla-header">
+            <h2>Listado de Pacientes</h2>
+        </div>
+
+        <table id="tablaPacientes">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Apellido 1</th>
+                <th>Apellido 2</th>
+                <th>Fecha Nacimiento</th>
+                <th>Género</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="paciente : ${pacientes}">
+
+                <td th:text="${paciente.idPaciente}"></td>
+                <td th:text="${paciente.cedula}"></td>
+                <td th:text="${paciente.nombre}"></td>
+                <td th:text="${paciente.apellido1}"></td>
+                <td th:text="${paciente.apellido2}"></td>
+                <td th:text="${paciente.fechaNacimiento}"></td>
+                <td th:text="${paciente.genero}"></td>
+                <td th:text="${paciente.telefono}"></td>
+
+                <td>
+
+                    <a th:href="@{/pacientes/editar/{id}(id=${paciente.idPaciente})}"
+                       class="btn-editar">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+
+                    <a th:href="@{/pacientes/eliminar/{id}(id=${paciente.idPaciente})}"
+                       class="btn-eliminar"
+                       onclick="return confirm('¿Desea eliminar este paciente?');">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables -->
+<script src="https://cdn.datatables.net/2.3.3/js/dataTables.min.js"></script>
+
+<script>
+
+    new DataTable('#tablaPacientes', {
+
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/2.3.3/i18n/es-ES.json',
+            search: '',
+            searchPlaceholder: 'Buscar paciente...'
+        },
+
+        pageLength:10,
+
+        lengthMenu:[
+            [10,25,50,100,-1],
+            [10,25,50,100,"Todos"]
+        ]
+
+    });
+
+</script>
+
+</body>
+</html>

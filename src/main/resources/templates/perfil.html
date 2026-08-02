@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil</title>
+</head>
+<body>
+<h1>Perfil de Usuario</h1>
+
+<p>Nombre: <span th:text="${usuario.nombre}"></span></p>
+<p>Correo: <span th:text="${usuario.correo}"></span></p>
+<p>Usuario: <span th:text="${usuario.usuario}"></span></p>
+<p>Tipo: <span th:text="${usuario.tipoUsuario}"></span></p>
+
+<a href="/productos">Mis productos</a>
+<br>
+<a href="/logout">Cerrar sesión</a>
+
+</body>
+</html>

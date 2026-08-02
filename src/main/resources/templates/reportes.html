@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Reportes')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="reportes-container">
+
+    <section class="reportes-header">
+
+        <h1>Reportes</h1>
+
+        <p>Estadísticas generales del sistema Mediplus.</p>
+
+    </section>
+
+    <section class="cards-reportes">
+
+        <a class="card-reporte" th:href="@{/pacientes}">
+
+            <div class="icono-card">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div class="linea"></div>
+
+            <div class="contenido-card">
+
+                <h2 th:text="${totalPacientes}"></h2>
+
+                <span>Pacientes</span>
+
+                <p>Registrados</p>
+
+            </div>
+
+        </a>
+
+        <a class="card-reporte" th:href="@{/medicos}">
+
+            <div class="icono-card">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <div class="linea"></div>
+
+            <div class="contenido-card">
+
+                <h2 th:text="${totalMedicos}"></h2>
+
+                <span>Médicos</span>
+
+                <p>Registrados</p>
+
+            </div>
+
+        </a>
+
+        <a class="card-reporte" th:href="@{/citas}">
+
+            <div class="icono-card">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <div class="linea"></div>
+
+            <div class="contenido-card">
+
+                <h2 th:text="${totalCitas}"></h2>
+
+                <span>Citas</span>
+
+                <p>Médicas</p>
+
+            </div>
+
+        </a>
+
+        <a class="card-reporte" th:href="@{/expedientes}">
+
+            <div class="icono-card">
+                <i class="fa-solid fa-file-medical"></i>
+            </div>
+
+            <div class="linea"></div>
+
+            <div class="contenido-card">
+
+                <h2 th:text="${totalExpedientes}"></h2>
+
+                <span>Expedientes</span>
+
+                <p>Clínicos</p>
+
+            </div>
+
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>

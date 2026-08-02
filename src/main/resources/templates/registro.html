@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<div>
+    <h1>Registrar Usuario</h1>
+    <form action="/guardar-usuario" method="post">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <input type="text" name="usuario" placeholder="Usuario" required>
+        <input type="password" name="contrasena" placeholder="Contraseña" required>
+        <select name="tipoUsuario" required>
+            <option value="">Seleccione tipo de usuario</option>
+            <option value="ADMIN">Administrador</option>
+            <option value="CLIENTE">Cliente</option>
+            <option value="VENDEDOR">Vendedor</option>
+        </select>
+
+        <button type="submit">Guardar</button>
+    </form>
+    <br>
+    <a href="/">Volver al login</a>
+</div>
+
+</body>
+</html>

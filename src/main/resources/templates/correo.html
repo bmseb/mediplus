@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Correo')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="pacientes-container">
+
+    <div class="pacientes-header">
+
+        <div>
+            <h1>Correo</h1>
+            <p>Envía notificaciones y mensajes desde Mediplus.</p>
+        </div>
+
+        <button class="btn-primary" onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
+            Imprimir / PDF
+        </button>
+
+    </div>
+
+    <div class="tabla-card">
+
+        <div class="tabla-header">
+
+            <h2>
+                <i class="fa-solid fa-envelope"></i>
+                Enviar Correo
+            </h2>
+
+            <hr class="linea-form">
+
+        </div>
+
+        <form th:action="@{/correo/enviar}" method="post" class="form-correo">
+
+            <div class="grupo-form">
+
+                <label for="correo">
+                    <i class="fa-solid fa-envelope"></i>
+                    Destinatario
+                </label>
+
+                <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="ejemplo@correo.com"
+                        required>
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label for="asunto">
+                    <i class="fa-solid fa-tag"></i>
+                    Asunto
+                </label>
+
+                <input
+                        type="text"
+                        id="asunto"
+                        name="asunto"
+                        placeholder="Asunto del correo"
+                        required>
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label for="mensaje">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    Mensaje
+                </label>
+
+                <textarea
+                        id="mensaje"
+                        name="mensaje"
+                        rows="8"
+                        placeholder="Escriba el mensaje..."
+                        required></textarea>
+
+            </div>
+
+            <button
+                    class="btn-primary btn-correo"
+                    type="submit">
+
+                <i class="fa-solid fa-paper-plane"></i>
+                Enviar Correo
+
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>
