@@ -1,0 +1,59 @@
+<div th:fragment="menu">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-briefcase-medical"></i>
+
+            <h2>MEDIPLUS</h2>
+
+            <span>Clínica Privada</span>
+
+        </div>
+
+        <div class="sidebar-user">
+
+            <p>Bienvenido</p>
+
+            <strong th:if="${session.usuarioLoguedo != null}"
+                    th:text="${session.usuarioLoguedo.nombreCompleto}">
+            </strong>
+
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/admin">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a th:if="${session.usuarioLoguedo != null and session.usuarioLoguedo.idRol == 1}"
+               href="/auditoria">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Auditoría</span>
+            </a>
+
+            <a th:if="${session.usuarioLoguedo != null and session.usuarioLoguedo.idRol == 1}"
+               href="/correo">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Correo</span>
+            </a>
+
+            <a th:if="${session.usuarioLoguedo != null and session.usuarioLoguedo.idRol == 3}"
+               href="/perfil">
+                <i class="fa-solid fa-user"></i>
+                <span>Mi Perfil</span>
+            </a>
+
+            <a href="/logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Cerrar sesión</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+</div>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Expedientes Clínicos')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="pacientes-container">
+
+    <div class="pacientes-header">
+
+        <div>
+            <h1>Expedientes Clínicos</h1>
+            <p>Administración de expedientes clínicos registrados.</p>
+        </div>
+
+        <a th:href="@{/expedientes/nuevo}" class="btn-primary">
+            <i class="fa-solid fa-file-medical"></i>
+            Nuevo Expediente
+        </a>
+
+    </div>
+
+    <div class="tabla-card">
+
+        <div class="tabla-header">
+            <h2>Listado de Expedientes Clínicos</h2>
+        </div>
+
+        <table id="tablaExpedientes">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Paciente</th>
+                <th>Diagnóstico</th>
+                <th>Tratamiento</th>
+                <th>Observaciones</th>
+                <th>Fecha Registro</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="expediente : ${expedientes}">
+
+                <td th:text="${expediente.idExpediente}"></td>
+
+                <td th:text="${expediente.paciente.nombre + ' ' + expediente.paciente.apellido1}"></td>
+
+                <td th:text="${expediente.diagnostico}"></td>
+
+                <td th:text="${expediente.tratamiento}"></td>
+
+                <td th:text="${expediente.observaciones}"></td>
+
+                <td th:text="${#temporals.format(expediente.fechaRegistro,'dd/MM/yyyy HH:mm')}"></td>
+
+                <td>
+
+                    <a th:href="@{/expedientes/editar/{id}(id=${expediente.idExpediente})}"
+                       class="btn-editar">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+
+                    <a th:href="@{/expedientes/eliminar/{id}(id=${expediente.idExpediente})}"
+                       class="btn-eliminar"
+                       onclick="return confirm('¿Desea eliminar este expediente clínico?');">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.datatables.net/2.3.3/js/dataTables.min.js"></script>
+
+<script>
+
+    new DataTable('#tablaExpedientes', {
+
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/2.3.3/i18n/es-ES.json',
+            search: '',
+            searchPlaceholder: 'Buscar expediente...'
+        },
+
+        pageLength:10,
+
+        lengthMenu:[
+            [10,25,50,100,-1],
+            [10,25,50,100,"Todos"]
+        ]
+
+    });
+
+</script>
+
+</body>
+
+</html>

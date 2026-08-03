@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/header :: header('Dashboard')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="dashboard">
+
+    <div class="dashboard-header">
+        <h1>Dashboard</h1>
+    </div>
+
+    <div class="cards">
+
+        <a href="/pacientes" class="card">
+            <i class="fa-solid fa-users"></i>
+            <h2>Pacientes</h2>
+            <span>Administrar pacientes</span>
+        </a>
+
+        <a href="/medicos" class="card">
+            <i class="fa-solid fa-user-doctor"></i>
+            <h2>Médicos</h2>
+            <span>Personal médico</span>
+        </a>
+
+        <a href="/expedientes" class="card">
+            <i class="fa-solid fa-file-medical"></i>
+            <h2>Expedientes</h2>
+            <span>Historial clínico</span>
+        </a>
+
+        <a href="/reportes" class="card">
+            <i class="fa-solid fa-chart-column"></i>
+            <h2>Reportes</h2>
+            <span>Estadísticas</span>
+        </a>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Panel Administrativo</h2>
+
+        <p>
+            Desde este panel podrás administrar los módulos principales
+            de Mediplus de forma rápida y segura.
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

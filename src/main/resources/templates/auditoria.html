@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Auditoría')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="pacientes-container">
+
+    <div class="pacientes-header">
+
+        <div>
+            <h1>Auditoría</h1>
+            <p>Historial de acciones realizadas en el sistema Mediplus.</p>
+        </div>
+
+        <button class="btn-primary" onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
+            Imprimir / PDF
+        </button>
+
+    </div>
+
+    <div class="tabla-card">
+
+        <div class="tabla-header">
+            <h2>Registro de Auditoría</h2>
+        </div>
+
+        <table id="tablaAuditoria">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+                <th>Tabla</th>
+                <th>Descripción</th>
+                <th>Fecha</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="a : ${auditorias}">
+
+                <td th:text="${a.idAuditoria}"></td>
+
+                <td>
+                    <i class="fa-solid fa-user"></i>
+                    <span th:text="${a.usuario}"></span>
+                </td>
+
+
+                <td>
+
+    <span th:if="${a.accion == 'INSERT'}" class="accion">
+        <i class="fa-solid fa-square-plus" style="color:#22c55e;"></i>
+        INSERT
+    </span>
+
+                    <span th:if="${a.accion == 'UPDATE'}" class="accion">
+        <i class="fa-solid fa-pen-to-square" style="color:#f59e0b;"></i>
+        UPDATE
+    </span>
+
+                    <span th:if="${a.accion == 'DELETE'}" class="accion">
+        <i class="fa-solid fa-trash-can" style="color:#ef4444;"></i>
+        DELETE
+    </span>
+
+                </td>
+
+
+
+                <td th:text="${a.tablaAfectada}"></td>
+
+                <td th:text="${a.descripcion}"></td>
+
+                <td th:text="${#temporals.format(a.fecha,'dd/MM/yyyy HH:mm')}"></td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.3.3/js/dataTables.min.js"></script>
+
+<script>
+
+    new DataTable('#tablaAuditoria', {
+
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/2.3.3/i18n/es-ES.json',
+            search: '',
+            searchPlaceholder: 'Buscar registro...'
+        },
+
+        pageLength: 10,
+
+        lengthMenu: [
+            [10, 25, 50, 100, -1],
+            [10, 25, 50, 100, "Todos"]
+        ],
+
+        order: [[0, 'desc'] ]
+
+    });
+
+</script>
+
+</body>
+
+</html>

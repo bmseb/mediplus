@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Citas Médicas')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="pacientes-container">
+
+    <div class="pacientes-header">
+
+        <div>
+            <h1>Citas Médicas</h1>
+            <p>Administración de citas médicas registradas.</p>
+        </div>
+
+        <a th:href="@{/citas/nueva}" class="btn-primary">
+            <i class="fa-solid fa-calendar-plus"></i>
+            Nueva Cita
+        </a>
+
+    </div>
+
+    <div class="tabla-card">
+
+        <div class="tabla-header">
+            <h2>Listado de Citas</h2>
+        </div>
+
+        <table id="tablaCitas">
+
+            <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Paciente</th>
+                <th>Médico</th>
+                <th>Especialidad</th>
+                <th>Fecha y Hora</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="cita : ${citas}">
+
+                <td th:text="${cita.idCita}"></td>
+
+                <td th:text="${cita.paciente.nombre + ' ' + cita.paciente.apellido1}"></td>
+
+                <td th:text="${cita.medico.nombre + ' ' + cita.medico.apellido1}"></td>
+
+                <td th:text="${cita.medico.especialidad.nombreEspecialidad}"></td>
+
+                <td th:text="${#temporals.format(cita.fechaCita,'dd/MM/yyyy HH:mm')}"></td>
+
+                <td th:text="${cita.motivoConsulta}"></td>
+
+                <td>
+
+                    <span th:text="${cita.estado}"></span>
+
+                </td>
+
+                <td>
+
+                    <a th:href="@{/citas/editar/{id}(id=${cita.idCita})}"
+                       class="btn-editar">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+
+                    <a th:href="@{/citas/eliminar/{id}(id=${cita.idCita})}"
+                       class="btn-eliminar"
+                       onclick="return confirm('¿Desea eliminar esta cita?');">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.datatables.net/2.3.3/js/dataTables.min.js"></script>
+
+<script>
+
+    new DataTable('#tablaCitas', {
+
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/2.3.3/i18n/es-ES.json',
+            search: '',
+            searchPlaceholder: 'Buscar cita...'
+        },
+
+        pageLength:10,
+
+        lengthMenu:[
+            [10,25,50,100,-1],
+            [10,25,50,100,"Todos"]
+        ]
+
+    });
+
+</script>
+
+</body>
+
+</html>

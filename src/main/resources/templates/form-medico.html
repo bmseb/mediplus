@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="fragments/header :: header('Registrar Médico')"></head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<main class="form-container">
+
+    <div class="form-card">
+
+        <div class="form-title">
+            <h1 th:text="${medico.idMedico == null ? 'Registrar Médico' : 'Editar Médico'}"></h1>
+            <p th:text="${medico.idMedico == null ?
+            'Complete la información del nuevo médico.' :
+            'Modifique la información del médico.'}">
+            </p>
+        </div>
+
+        <form th:action="@{/medicos/guardar}"
+              th:object="${medico}"
+              method="post">
+
+            <input type="hidden" th:field="*{idMedico}"/>
+
+            <div class="grid">
+
+                <div class="campo">
+                    <label>Cédula</label>
+                    <input type="text" th:field="*{cedula}" required>
+                </div>
+
+                <div class="campo">
+                    <label>Nombre</label>
+                    <input type="text" th:field="*{nombre}" required>
+                </div>
+
+                <div class="campo">
+                    <label>Primer Apellido</label>
+                    <input type="text" th:field="*{apellido1}" required>
+                </div>
+
+                <div class="campo">
+                    <label>Segundo Apellido</label>
+                    <input type="text" th:field="*{apellido2}">
+                </div>
+
+                <div class="campo">
+                    <label>Especialidad</label>
+                    <select th:field="*{especialidad}" required>
+                        <option value="">Seleccione...</option>
+
+                        <option
+                                th:each="esp : ${especialidades}"
+                                th:value="${esp.idEspecialidad}"
+                                th:text="${esp.nombreEspecialidad}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Teléfono</label>
+                    <input type="text" th:field="*{telefono}" required>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label>Correo</label>
+                    <input type="email" th:field="*{correo}" required>
+                </div>
+
+                <div class="acciones-form">
+
+                    <button
+                            type="button"
+                            class="btn-mediplus btn-cancelar"
+                            style="width:150px;height:46px;margin:0;padding:0;position:static;display:flex;align-items:center;justify-content:center;"
+                            onclick="window.location.href='/medicos'">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-mediplus btn-guardar">
+                        <span th:text="${medico.idMedico == null ? 'Guardar' : 'Actualizar'}"></span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
